@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Canvas Art</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f3f1ed; text-align: center; }
+  canvas { margin: 10px; border: 1px solid #ccc; background: #fff; }
+</style>
+</head>
+<body>
+<h2>8 Simple Canvas Drawings (200 x 200)</h2>
+
+<canvas id="c1" width="200" height="200"></canvas>
+<canvas id="c2" width="200" height="200"></canvas>
+<canvas id="c3" width="200" height="200"></canvas>
+<canvas id="c4" width="200" height="200"></canvas>
+<br>
+<canvas id="c5" width="200" height="200"></canvas>
+<canvas id="c6" width="200" height="200"></canvas>
+<canvas id="c7" width="200" height="200"></canvas>
+<canvas id="c8" width="200" height="200"></canvas>
+
+<script>
+// 1. Sun: one circle and eight lines
+let ctx = document.getElementById("c1").getContext("2d");
+ctx.fillStyle = "#cfeefc"; ctx.fillRect(0, 0, 200, 200);
+ctx.strokeStyle = "orange"; ctx.lineWidth = 6;
+for (let i = 0; i < 8; i++) {
+  let a = i * Math.PI / 4;
+  ctx.beginPath();
+  ctx.moveTo(100 + Math.cos(a) * 55, 100 + Math.sin(a) * 55);
+  ctx.lineTo(100 + Math.cos(a) * 85, 100 + Math.sin(a) * 85);
+  ctx.stroke();
+}
+ctx.fillStyle = "gold";
+ctx.beginPath(); ctx.arc(100, 100, 45, 0, Math.PI * 2); ctx.fill();
+
+// 2. Moon: two circles
+ctx = document.getElementById("c2").getContext("2d");
+ctx.fillStyle = "#1d2455"; ctx.fillRect(0, 0, 200, 200);
+ctx.fillStyle = "#ffe28a";
+ctx.beginPath(); ctx.arc(95, 100, 55, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = "#1d2455";
+ctx.beginPath(); ctx.arc(120, 85, 48, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = "white";
+ctx.fillRect(150, 140, 6, 6); ctx.fillRect(40, 40, 5, 5); ctx.fillRect(160, 50, 4, 4);
+
+// 3. Cloud: three circles and a rectangle
+ctx = document.getElementById("c3").getContext("2d");
+ctx.fillStyle = "#8fb6d9"; ctx.fillRect(0, 0, 200, 200);
+ctx.fillStyle = "white";
+ctx.beginPath(); ctx.arc(70, 100, 28, 0, Math.PI * 2); ctx.fill();
+ctx.beginPath(); ctx.arc(100, 80, 34, 0, Math.PI * 2); ctx.fill();
+ctx.beginPath(); ctx.arc(135, 100, 28, 0, Math.PI * 2); ctx.fill();
+ctx.fillRect(70, 100, 65, 28);
+ctx.strokeStyle = "blue"; ctx.lineWidth = 5;
+for (let x = 70; x <= 140; x += 25) {
+  ctx.beginPath(); ctx.moveTo(x, 150); ctx.lineTo(x - 8, 175); ctx.stroke();
+}
+
+// 4. Rainbow: three arcs
+ctx = document.getElementById("c4").getContext("2d");
+ctx.fillStyle = "#d4eefb"; ctx.fillRect(0, 0, 200, 200);
+ctx.lineWidth = 16;
+ctx.strokeStyle = "red";    ctx.beginPath(); ctx.arc(100, 150, 75, Math.PI, 0); ctx.stroke();
+ctx.strokeStyle = "yellow"; ctx.beginPath(); ctx.arc(100, 150, 59, Math.PI, 0); ctx.stroke();
+ctx.strokeStyle = "green";  ctx.beginPath(); ctx.arc(100, 150, 43, Math.PI, 0); ctx.stroke();
+ctx.strokeStyle = "blue";   ctx.beginPath(); ctx.arc(100, 150, 27, Math.PI, 0); ctx.stroke();
+
+// 5. Tree: two triangles and a rectangle
+ctx = document.getElementById("c5").getContext("2d");
+ctx.fillStyle = "#d8f0d0"; ctx.fillRect(0, 0, 200, 200);
+ctx.fillStyle = "saddlebrown"; ctx.fillRect(90, 140, 20, 45);
+ctx.fillStyle = "forestgreen";
+ctx.beginPath(); ctx.moveTo(100, 20); ctx.lineTo(50, 100); ctx.lineTo(150, 100); ctx.fill();
+ctx.beginPath(); ctx.moveTo(100, 60); ctx.lineTo(35, 150); ctx.lineTo(165, 150); ctx.fill();
+
+// 6. Mountain: one triangle and a snow cap
+ctx = document.getElementById("c6").getContext("2d");
+ctx.fillStyle = "#ffe3d0"; ctx.fillRect(0, 0, 200, 200);
+ctx.fillStyle = "slategray";
+ctx.beginPath(); ctx.moveTo(100, 40); ctx.lineTo(20, 170); ctx.lineTo(180, 170); ctx.fill();
+ctx.fillStyle = "white";
+ctx.beginPath(); ctx.moveTo(100, 40); ctx.lineTo(77, 78); ctx.lineTo(123, 78); ctx.fill();
+ctx.fillStyle = "orange";
+ctx.beginPath(); ctx.arc(160, 45, 18, 0, Math.PI * 2); ctx.fill();
+
+// 7. Sailboat: two triangles, a hull and water
+ctx = document.getElementById("c7").getContext("2d");
+ctx.fillStyle = "#d7f0ff"; ctx.fillRect(0, 0, 200, 200);
+ctx.fillStyle = "white";
+ctx.beginPath(); ctx.moveTo(100, 30); ctx.lineTo(100, 120); ctx.lineTo(150, 120); ctx.fill();
+ctx.fillStyle = "tomato";
+ctx.beginPath(); ctx.moveTo(95, 50); ctx.lineTo(95, 120); ctx.lineTo(55, 120); ctx.fill();
+ctx.fillStyle = "saddlebrown";
+ctx.beginPath(); ctx.moveTo(50, 125); ctx.lineTo(150, 125); ctx.lineTo(130, 150); ctx.lineTo(70, 150); ctx.fill();
+ctx.fillStyle = "dodgerblue"; ctx.fillRect(0, 150, 200, 50);
+
+// 8. Flower: circles for petals, a line for the stem
+ctx = document.getElementById("c8").getContext("2d");
+ctx.fillStyle = "#fbe4ef"; ctx.fillRect(0, 0, 200, 200);
+ctx.strokeStyle = "green"; ctx.lineWidth = 8;
+ctx.beginPath(); ctx.moveTo(100, 100); ctx.lineTo(100, 190); ctx.stroke();
+ctx.fillStyle = "hotpink";
+for (let i = 0; i < 6; i++) {
+  let a = i * Math.PI / 3;
+  ctx.beginPath(); ctx.arc(100 + Math.cos(a) * 30, 80 + Math.sin(a) * 30, 20, 0, Math.PI * 2); ctx.fill();
+}
+ctx.fillStyle = "gold";
+ctx.beginPath(); ctx.arc(100, 80, 18, 0, Math.PI * 2); ctx.fill();
+</script>
+</body>
+</html>
